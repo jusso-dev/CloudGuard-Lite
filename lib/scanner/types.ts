@@ -6,7 +6,7 @@ export const scannerCheckResultSchema = z.object({
   description: z.string().min(1),
   severity: z.enum(["low", "medium", "high", "critical"]),
   status: z.enum(["pass", "fail", "warning", "not_applicable", "error"]),
-  evidence: z.record(z.unknown()).default({}),
+  evidence: z.record(z.string(), z.unknown()).default({}),
   affectedResource: z.string().optional(),
   remediation: z.string().min(1),
   complianceTags: z.array(z.string()).min(1),
